@@ -238,7 +238,9 @@ class TestUsageErrorsHonourJson:
         # The schema allows null exactly here: no subcommand was identified.
         assert document["command"] is None
 
-    def test_without_json_argparse_output_is_unchanged(self, capsys):
+    def test_without_json_argparse_output_is_unchanged(self, capsys, monkeypatch):
+        monkeypatch.delenv("FORCE_COLOR", raising=False)
+        monkeypatch.setenv("NO_COLOR", "1")
         with pytest.raises(SystemExit) as raised:
             main(["keygen", "--algorithm", "bogus"])
         assert raised.value.code == 2
