@@ -73,7 +73,9 @@ tomli = { version = ">=2.0.0", python = "<3.11" }
 ruff = ">=0.6.0"
 mypy = ">=1.11.0"
 bandit = ">=1.9.4"
-pre-commit = ">=3.8.0"
+# filelock >=4.2 (clearing GHSA-v4x8-3wr5-3wq8) requires Python >=3.11;
+# CI tests 3.10 via requirements/ci.txt, while local hooks use >=3.11.
+pre-commit = { version = ">=4.7.0", python = ">=3.11" }
 
 # ---------------------------------------------------------------------------
 # Testing
